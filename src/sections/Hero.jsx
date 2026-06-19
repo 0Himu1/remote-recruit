@@ -4,7 +4,7 @@ import heroBackground from '../assets/images/hero-background.svg';
 
 export default function Hero() {
   return (
-    <section className="relative isolate min-h-[500px] overflow-hidden bg-white px-5 pt-36 text-white sm:min-h-[560px] sm:px-8 sm:pt-44 lg:aspect-[1200/642] lg:min-h-0 lg:pt-[194px]">
+    <section className="relative isolate min-h-[500px] overflow-hidden px-5 pt-36 text-white sm:min-h-[560px] sm:px-8 sm:pt-44 lg:aspect-[1200/642] lg:min-h-0 lg:pt-[194px]">
       <img
         src={heroBackground}
         alt=""

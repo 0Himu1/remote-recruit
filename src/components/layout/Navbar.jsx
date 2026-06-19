@@ -3,8 +3,8 @@ import remoteRecruitLogo from '../../assets/images/footer-logo.svg';
 
 export default function Navbar() {
   return (
-    <header className="absolute inset-x-0 top-0 z-50 text-white">
-      <nav className="flex h-[72px] w-full items-center justify-between px-5 sm:h-20 sm:px-8 lg:px-[3.75%]">
+    <header className="absolute inset-x-0 top-0 z-50 h-[72px] bg-transparent text-white sm:h-20">
+      <nav className="flex h-full w-full items-center justify-between px-5 sm:px-8 lg:px-[3.75%]">
         <a href="#top" aria-label="RemoteRecruit home">
           <img
             src={remoteRecruitLogo}
