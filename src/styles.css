@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@keyframes mockup-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -5px, 0);
+  }
+}
+
+@layer components {
+  .reveal-on-scroll {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+    transition:
+      opacity 450ms ease-out,
+      transform 450ms ease-out;
+  }
+
+  .reveal-on-scroll.reveal-delay {
+    transition-delay: 80ms;
+  }
+
+  .reveal-on-scroll[data-visible='true'] {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+
+  .mockup-float {
+    animation: mockup-float 6s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  .performance-section {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 700px;
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+    color: #101828;
+    background: white;
+  }
+
+  ::selection {
+    color: white;
+    background: #168a9a;
+  }
+
+  :focus-visible {
+    outline: 2px solid #20aebc;
+    outline-offset: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .reveal-on-scroll {
+    opacity: 1;
+    transform: none !important;
+  }
+
+  .mockup-float {
+    animation: none;
+    will-change: auto;
+  }
+}
